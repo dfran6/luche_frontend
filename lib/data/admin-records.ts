@@ -16,12 +16,12 @@ async function getAdminList(path: string, key: string) {
 }
 
 /**
- * Total earned from appointments marked completed, using each appointment's
- * listed service price. Cancelled, requested and confirmed bookings are excluded.
+ * Total retained from completed appointments after any recorded refunds.
+ * Cancelled, requested and confirmed bookings are excluded.
  */
 export function summariseCompletedAppointments(appointments: any[]) {
   const completed = appointments.filter((a) => a.status === 'completed')
-  const totalCents = completed.reduce((sum, a) => sum + Math.round(Number(a.service_price ?? 0) * 100), 0)
+  const totalCents = completed.reduce((sum, a) => sum + Math.round(Number(a.amount_paid ?? 0) * 100), 0)
   return { count: completed.length, totalCents }
 }
 

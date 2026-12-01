@@ -22,7 +22,6 @@ const ORDER_STATUSES: OrderStatus[] = [
 ]
 
 const APPOINTMENT_STATUSES: AppointmentStatus[] = [
-  'requested',
   'confirmed',
   'completed',
   'cancelled',
@@ -64,7 +63,7 @@ export function OrderStatusControl({
         {ORDER_STATUSES.filter((s) => {
           const paid = ['paid', 'partially_refunded', 'refunded'].includes(paymentStatus)
           return paid ? true : s === 'pending' || s === 'cancelled'
-        }).filter((s) => s !== 'cancelled' || !['paid', 'partially_refunded', 'refunded'].includes(paymentStatus)).map((s) => (
+        }).filter((s) => s !== 'cancelled' || status === 'cancelled' || !['paid', 'partially_refunded', 'refunded'].includes(paymentStatus)).map((s) => (
           <SelectItem key={s} value={s} className="text-xs capitalize">
             {s}
           </SelectItem>
@@ -125,6 +124,11 @@ export function AppointmentStatusControl({
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
+        {selectedStatus === 'requested' && (
+          <SelectItem value="requested" className="text-xs capitalize" disabled>
+            requested
+          </SelectItem>
+        )}
         {APPOINTMENT_STATUSES.map((s) => (
           <SelectItem key={s} value={s} className="text-xs capitalize">
             {s}

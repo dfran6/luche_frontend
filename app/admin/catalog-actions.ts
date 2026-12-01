@@ -49,7 +49,6 @@ export async function saveProduct(formData: FormData) {
   })) : []
   const variants = hasVariants ? (catalog.combinations ?? []).map((combo: any) => ({
     sku: combo.sku || undefined, price_delta: Number(combo.priceDelta || 0) / 100, stock_quantity: Number(combo.stockQuantity), is_active: true,
-    image: combo.image || null,
     selections: Object.fromEntries(options.map((option: any, index: number) => {
       const selectedId = String(combo.selections[catalog.options[index].id])
       const selected = catalog.options[index].variants.find((value: any) => String(value.id) === selectedId)

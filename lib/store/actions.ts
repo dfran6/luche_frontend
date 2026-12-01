@@ -75,29 +75,6 @@ export async function placeOrder(
   }
 }
 
-export type CheckoutPaymentStatus = {
-  order_number?: string
-  appointment_id?: string
-  payment_status: string
-  currency: string
-  subtotal: number
-  shipping: number
-  tax: number
-  tax_breakdown: { taxes?: { amount: number; rate?: { display_name?: string; percentage?: number } }[] }
-  total: number
-}
-
-export async function getCheckoutPaymentStatus(sessionId: string): Promise<CheckoutPaymentStatus | null> {
-  const apiBase = (process.env.BACKEND_API_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '')
-  try {
-    const response = await fetch(`${apiBase}/checkout/session/${encodeURIComponent(sessionId)}`, { cache: 'no-store' })
-    if (!response.ok) return null
-    return await response.json()
-  } catch {
-    return null
-  }
-}
-
 export async function getAvailableAppointmentTimes(serviceId: string, date: string): Promise<string[]> {
   if (!serviceId || !date) return []
   const apiBase = (process.env.BACKEND_API_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '')

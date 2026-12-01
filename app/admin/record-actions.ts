@@ -69,7 +69,7 @@ export async function refundOrder(id: string) {
 
 export async function refundAppointment(id: string) {
   const result = await adminRequest(`/payments/appointments/${id}/refund`, 'POST', {})
-  if (result.ok) { revalidatePath('/admin/appointments'); revalidatePath('/admin') }
+  if (result.ok) { revalidatePath('/admin/appointments'); revalidatePath('/admin/services'); revalidatePath('/admin') }
   return result
 }
 

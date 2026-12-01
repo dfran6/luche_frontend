@@ -36,7 +36,7 @@ export default async function ShopPage({
         </h1>
         <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
           Salon-grade braiding hair, extensions and the care products our stylists trust.
-          Delivery within Sydney is a flat {SYDNEY_FLAT_FEE_LABEL}. Outside Sydney, you pay the actual shipping cost.
+          {/* Delivery within Sydney is a flat {SYDNEY_FLAT_FEE_LABEL}. Outside Sydney, you pay the actual shipping cost. */}
         </p>
       </Reveal>
 
